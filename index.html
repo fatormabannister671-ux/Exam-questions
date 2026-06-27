@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 Exam System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="exam-wrapper" role="main">
+        <!-- Student login section -->
+        <div class="student-section" id="studentSection">
+            <div class="student-card">
+                <h2>👤 Enter your details</h2>
+                <p class="sub-text">Please enter your name and student ID to begin the exam.</p>
+                <div class="input-group">
+                    <input type="text" id="studentNameInput" placeholder="Full Name" autocomplete="name">
+                    <input type="text" id="studentIdInput" placeholder="Student ID" autocomplete="off">
+                    <button class="btn btn-primary" id="startExamBtn">▶ Start exam</button>
+                </div>
+                <div id="nameError" class="name-error hidden">⚠️ Please enter both name and student ID.</div>
+            </div>
+        </div>
+
+        <!-- Exam content -->
+        <div id="examContent" class="exam-content hidden">
+            <div class="exam-header">
+                <h1>📘 Exam Simulator</h1>
+                <div class="student-badge">
+                    👤 <span id="displayName">Student</span> 
+                    <span style="font-weight:300;margin:0 6px;">|</span> 
+                    🆔 <span id="displayId">ID</span>
+                </div>
+            </div>
+            <div class="subhead">Answer all questions, submit &amp; see your result instantly.</div>
+
+            <div id="questionsContainer"></div>
+
+            <div class="action-bar">
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="submitBtn">✅ Submit exam</button>
+                    <button class="btn btn-secondary" id="resetBtn">↺ Reset</button>
+                </div>
+                <span class="answered-badge" id="answeredCounter">0 / 0 answered</span>
+            </div>
+
+            <div id="resultPanel" class="result-panel">
+                <div class="result-header">
+                    <span class="result-badge" id="resultBadge">✅ PASS</span>
+                    <span class="score-detail" id="scoreDisplay">4 / 6</span>
+                </div>
+                <div class="result-feedback" id="feedbackMessage">
+                    <span class="emoji-big">🎉</span> Great job!
+                </div>
+                <div class="review-note" id="reviewNote">✔️ You can review your answers above.</div>
+            </div>
+
+            <div class="footer-note">⬤ Each question has one correct answer. Passing score: 60%</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

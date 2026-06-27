@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Exam Results Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h1 {
+            font-size: 2.2rem;
+            color: #0b2a3b;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,20,30,0.06);
+            border: 1px solid #e9f0f5;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1d7a9e;
+        }
+
+        .stat-label {
+            color: #4c6e80;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,20,30,0.06);
+            border: 1px solid #e9f0f5;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 0.8rem;
+            border-bottom: 2px solid #e9f0f5;
+            color: #0b2a3b;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #f0f5f9;
+            color: #1f4053;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .status-pass {
+            background: #d4edda;
+            color: #0f7b4b;
+        }
+
+        .status-fail {
+            background: #f8d7da;
+            color: #b13e4b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6c8a9c;
+            font-size: 1.1rem;
+        }
+
+        .btn-group-admin {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .admin-login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .admin-login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .admin-login-box h2 {
+            margin-bottom: 0.5rem;
+            color: #0b2a3b;
+        }
+
+        .admin-login-box .sub-text {
+            margin-bottom: 1.5rem;
+            color: #4c6e80;
+        }
+
+        .admin-login-box input {
+            width: 100%;
+            padding: 0.9rem 1.5rem;
+            border-radius: 60px;
+            border: 2px solid #d4e2ec;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .admin-login-box input:focus {
+            border-color: #1d7a9e;
+            box-shadow: 0 0 0 3px rgba(29, 122, 158, 0.1);
+        }
+
+        .admin-login-box .error {
+            color: #b13e4b;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #1d7a9e;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .admin-tip {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: #b0c8d6;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Password protection overlay -->
+    <div id="adminLoginOverlay" class="admin-login-overlay">
+        <div class="admin-login-box">
+            <h2>🔒 Admin Access</h2>
+            <p class="sub-text">Enter the admin password to view results.</p>
+            <input type="password" id="adminPasswordInput" placeholder="Enter password" autocomplete="off">
+            <button class="btn btn-primary" id="adminLoginBtn" style="width:100%; justify-content:center;">Unlock Dashboard</button>
+            <div id="loginError" class="error">❌ Incorrect password</div>
+        </div>
+    </div>
+
+    <!-- Admin content -->
+    <div id="adminContent" style="display:none;">
+        <div class="admin-wrapper">
+            <div class="admin-header">
+                <h1>📊 Exam Results Dashboard</h1>
+                <div class="btn-group-admin">
+                    <button class="btn btn-secondary btn-small" id="logoutBtn">🚪 Logout</button>
+                    <button class="btn btn-danger btn-small" id="clearAllBtn">🗑️ Clear All Results</button>
+                    <button class="btn btn-success btn-small" id="exportBtn">📥 Export CSV</button>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalStudents">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgScore">0%</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="passRate">0%</div>
+                    <div class="stat-label">Pass Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="highestScore">0%</div>
+                    <div class="stat-label">Highest Score</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 style="margin-bottom:1rem; color:#0b2a3b;">📋 All Student Results</h3>
+                <div id="resultsTableContainer">
+                    <!-- Table will be rendered here -->
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link">← Back to Exam</a>
+            <div class="admin-tip">🔒 Admin session active</div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
